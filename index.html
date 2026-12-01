@@ -131,6 +131,8 @@
     border:1px solid #E9D6B8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5), 0 18px 40px -30px rgba(59,46,39,.7);
     background:#EFE2CC;
   }
+  .office-legend{display:none;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .office-legend span{background:#FBF3E4;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:10.5px;font-weight:750;color:#7A5C3C}
   .office svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
   .room-label{
     position:absolute;z-index:4;display:inline-flex;align-items:center;gap:4px;
@@ -364,6 +366,8 @@
     .ch .bub{font-size:8px;padding:3px 6px;max-width:104px;border-radius:8px}
     .room-label{font-size:7.5px;padding:1px 6px;gap:2px}
     .office{border-radius:14px}
+    .room-label{display:none}
+    .office-legend{display:flex}
     .office-card .hint{font-size:11.5px}
     .brand h1{font-size:19px}
     .logo{width:44px;height:44px;font-size:22px;border-radius:14px}
@@ -844,6 +848,9 @@
       </div>
     </div>
 
+    <div class="office-legend">
+      <span>🤝 대회의실</span><span>🗂️ 비서 데스크 4석</span><span>👑 지휘실</span><span>☕ 탕비실</span><span>🛋️ 라운지</span>
+    </div>
     <p class="hint" style="margin-top:11px">💡 캐릭터를 누르면 <b>프로필 · 1:1 지시</b>가 열립니다. 위쪽 <b>움직임</b> 스위치를 끄면 모두 자리로 돌아가 조용히 일해요.</p>
   </div>
 

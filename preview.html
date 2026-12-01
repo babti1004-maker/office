@@ -1999,11 +1999,21 @@ curl -X POST "https://sweetpotato-office-default-rtdb.firebaseio.com/office/feed
     row.appendChild(body);
     return row;
   }
+  var feedSig = '';
   function renderFeed() {
     if (!feedBox) return;
-    feedBox.textContent = '';
-    if (cloud.ok === null) { feedBox.appendChild(el('div', 'empty', '공용 DB에서 피드를 불러오는 중…')); return; }
+    if (cloud.ok === null) {
+      if (feedSig === 'loading') return;
+      feedSig = 'loading';
+      feedBox.textContent = '';
+      feedBox.appendChild(el('div', 'empty', '공용 DB에서 피드를 불러오는 중…'));
+      return;
+    }
     var items = feedItems();
+    var sig = items.map(function (x) { return x.key + ':' + x.t + ':' + x.text + ':' + x.type + ':' + x.to; }).join('|');
+    if (sig === feedSig && feedBox.children.length) return;
+    feedSig = sig;
+    feedBox.textContent = '';
     if (!items.length) { feedBox.appendChild(el('div', 'empty', '아직 올라온 소식이 없어요. 첫 소식을 남겨 보세요.')); return; }
     items.forEach(function (it) { feedBox.appendChild(feedNode(it)); });
   }
@@ -2086,12 +2096,22 @@ curl -X POST "https://sweetpotato-office-default-rtdb.firebaseio.com/office/feed
     d.appendChild(foot);
     return d;
   }
+  var notesSig = '';
   function renderNotes() {
     if (!notesBox) return;
     if (notesBox.contains(document.activeElement)) return;   /* 입력 중에는 다시 그리지 않음 */
-    notesBox.textContent = '';
-    if (cloud.ok === null) { notesBox.appendChild(el('div', 'empty', '공용 DB에서 메모를 불러오는 중…')); return; }
+    if (cloud.ok === null) {
+      if (notesSig === 'loading') return;
+      notesSig = 'loading';
+      notesBox.textContent = '';
+      notesBox.appendChild(el('div', 'empty', '공용 DB에서 메모를 불러오는 중…'));
+      return;
+    }
     var items = memoItems();
+    var sig = items.map(function (x) { return x.key + ':' + x.t + ':' + x.text; }).join('|');
+    if (sig === notesSig && notesBox.children.length) return;
+    notesSig = sig;
+    notesBox.textContent = '';
     if (!items.length) { notesBox.appendChild(el('div', 'empty', '아직 메모가 없어요. 위에 적고 저장을 눌러 보세요.')); return; }
     items.forEach(function (m, i) { notesBox.appendChild(memoNode(m, i)); });
   }

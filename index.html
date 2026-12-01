@@ -347,6 +347,70 @@
   .note.n4{background:linear-gradient(160deg,#F6EEE2,#EFE2CE)}
   .addnote{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 
+  /* ---------------- 실시간 공용 DB ---------------- */
+  .db-chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;background:#EFE9DC;color:#8A7869;white-space:nowrap}
+  .db-chip.on{background:var(--green-soft);color:var(--green-deep)}
+  .db-chip.off{background:var(--red-soft);color:#A8523F}
+  .st-on{background:var(--green-soft);color:var(--green-deep)}
+  .st-off{background:#EFE9DC;color:#8A7869}
+  .livechip{
+    position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);z-index:2;
+    font-size:clamp(7.5px,.85vw,10px);font-weight:800;padding:1px 5px;border-radius:999px;
+    white-space:nowrap;background:var(--green-soft);color:var(--green-deep);
+    box-shadow:0 2px 6px -3px rgba(0,0,0,.45);opacity:.97;
+  }
+  .livechip.st-work{background:var(--green-soft);color:var(--green-deep)}
+  .livechip.st-idle{background:var(--amber-soft);color:#8A6516}
+  .livechip.st-rest{background:var(--blue-soft);color:#3A6C93}
+  .livechip.st-off{background:#EDE6D9;color:#8A7869}
+  .staff.live{border-color:#CFE6D8;box-shadow:0 0 0 3px rgba(92,158,120,.07),var(--shadow)}
+  .staff .nowline{font-size:12.5px;color:var(--ink);font-weight:700;background:#F6FBF7;border:1px dashed #CFE6D8;border-radius:11px;padding:8px 10px;line-height:1.45;word-break:break-word}
+  .staff .nowline span{display:block;font-size:10px;color:var(--faint);font-weight:800;margin-bottom:2px;letter-spacing:.03em}
+  .staff .path{font-size:10.5px;color:var(--faint);font-weight:700;word-break:break-all;line-height:1.5}
+  .staff .upd{font-size:11px;color:var(--muted);font-weight:700}
+  .grid-head{grid-column:1/-1;display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:var(--muted);margin:6px 0 0}
+  .grid-head::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .feed{display:flex;flex-direction:column;gap:8px;margin-top:14px;max-height:min(60vh,520px);overflow:auto;padding-right:2px}
+  .fitem{display:flex;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+  .fitem.mine{background:linear-gradient(135deg,#FFFCF4,#FEF5E8);border-color:#F0DFC6}
+  .fitem .av{width:34px;height:34px;border-radius:11px;background:#FBF3E4;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto}
+  .fitem.mine .av{background:#F3ECFA;border-color:#DED1F3;font-weight:800;color:#6A5B92;font-size:13px}
+  .fitem .av svg{width:26px;height:26px}
+  .fitem .fbody{min-width:0;flex:1}
+  .fhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:var(--muted)}
+  .fhead .nm{color:var(--ink)}
+  .fhead .tm{margin-left:auto;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums}
+  .ftype{border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:800;background:#EFE9DC;color:#8A7869}
+  .ftype.notice{background:#EDE9F8;color:#6A5B92}
+  .ftype.contact{background:#E6EFF7;color:#3A6C93}
+  .ftype.instruction{background:#FCE4EC;color:#A64B72}
+  .ftype.memo{background:#FAEEDA;color:#8A6516}
+  .ftext{font-size:13.5px;color:var(--ink-2);line-height:1.55;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+  .feed-form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;background:#FFFDF7;border:1px solid var(--line);border-radius:14px;padding:11px}
+  .feed-form textarea{flex:1 1 220px;min-height:46px;font:inherit;font-size:13.5px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;resize:vertical;background:#fff;color:var(--ink)}
+  .feed-form textarea:focus{outline:2px solid #EFC3D3;border-color:#EFC3D3;outline-offset:1px}
+  .feed-row{display:flex;gap:6px;flex:1 1 100%;flex-wrap:wrap}
+  .feed-form select,.memo-add select{
+    font:inherit;font-size:12.5px;padding:8px 28px 8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink-2);
+    appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238A7869' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;
+  }
+  .feed-form select:focus{outline:2px solid #EFC3D3;border-color:#EFC3D3;outline-offset:1px}
+  .spec summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--ink-2);list-style:none}
+  .spec summary::-webkit-details-marker{display:none}
+  .spec summary::before{content:"▸ ";color:var(--faint)}
+  .spec[open] summary::before{content:"▾ "}
+  .spec pre{margin:10px 0 0;padding:12px;background:#F8F1E4;border:1px solid var(--line);border-radius:12px;font-size:11.5px;line-height:1.65;overflow:auto;white-space:pre-wrap;word-break:break-all;color:#5A4A40;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .spec p{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .memo-add{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-start}
+  .memo-add textarea{flex:1 1 220px;min-height:46px;font:inherit;font-size:13.5px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;resize:vertical;background:#fff;color:var(--ink)}
+  .memo-add textarea:focus{outline:2px solid #EFC3D3;border-color:#EFC3D3;outline-offset:1px}
+  .note .by{font-weight:800;color:rgba(74,59,44,.55)}
+  .note .foot{gap:6px;flex-wrap:wrap}
+  .note .foot .nt{margin-left:auto;font-size:10px;opacity:.9}
+  .empty{padding:18px 4px;text-align:center;font-size:12.5px;color:var(--faint);font-weight:700}
+
   footer{padding:6px 0 28px;text-align:center;font-size:11.5px;color:var(--faint);line-height:1.7}
   footer b{color:var(--muted)}
 
@@ -377,6 +441,9 @@
     .card{padding:14px}
     .office-card{padding:10px}
     .room-label{padding:2px 7px}
+    .livechip{font-size:7px;padding:0 4px;top:calc(100% + 7px)}
+    .feed-form textarea,.memo-add textarea{flex:1 1 100%}
+    .feed-row{flex:1 1 100%}
   }
   @media(prefers-reduced-motion:reduce){
     *{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
@@ -506,12 +573,12 @@
         <h1>고구마 비서실</h1>
         <div class="sub">
           <span class="pill-mini">👤 지원님 전용</span>
-          <span>행복한고구마 · 비서 4명 · 웰컴퓨터7982 파트너가 함께 일합니다</span>
+          <span>행복한고구마 · 웰컴퓨터7982 · 비서 4명이 함께 일합니다</span>
         </div>
       </div>
     </div>
     <div class="top-right">
-      <span class="badge"><span class="dotlive" aria-hidden="true"></span> 정상 가동 중</span>
+      <span class="badge" id="dbBadge"><span class="dotlive" aria-hidden="true"></span> 공용 DB 연결 중</span>
       <div class="motion" id="motionBox">
         <span class="lbl">움직임</span>
         <button class="switch" id="motionSwitch" role="switch" aria-checked="true" aria-label="캐릭터 움직임 켜기/끄기"></button>
@@ -528,6 +595,7 @@
       <button class="tab" id="tab-map" role="tab" aria-selected="true" aria-controls="panel-map" data-panel="map">🗺️ 오피스 맵</button>
       <button class="tab" id="tab-meet" role="tab" aria-selected="false" aria-controls="panel-meet" data-panel="meet">💬 회의실</button>
       <button class="tab" id="tab-board" role="tab" aria-selected="false" aria-controls="panel-board" data-panel="board">📋 작업실</button>
+      <button class="tab" id="tab-feed" role="tab" aria-selected="false" aria-controls="panel-feed" data-panel="feed">📡 공유 피드</button>
       <button class="tab" id="tab-staff" role="tab" aria-selected="false" aria-controls="panel-staff" data-panel="staff">📊 비서현황</button>
       <button class="tab" id="tab-note" role="tab" aria-selected="false" aria-controls="panel-note" data-panel="note">📝 메모</button>
     </div>
@@ -542,6 +610,7 @@
     <div class="office-bar">
       <div class="left"><span class="dotlive" aria-hidden="true"></span> 지휘실 정상 가동 중 · <span id="officeTime" class="num">--:--</span></div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <span class="db-chip" id="dbState">DB 확인 중</span>
         <span class="count-pill" id="waitPill">대기 중 (0/4)</span>
         <span class="count-pill" id="donePill" style="background:#E4F1E8;color:#3F7D5C">오늘 완료 0</span>
       </div>
@@ -860,6 +929,7 @@
         <div class="bub" data-role="bubble"></div>
         <svg class="body" viewBox="0 0 64 64" aria-hidden="true"><use href="#av-me"/></svg>
         <span class="nametag">행복한고구마</span>
+        <span class="livechip" data-live="sweetpotato">● 연결 중</span>
       </div>
       <div class="ch" data-id="mong" style="left:42.8%;top:25.4%" role="button" tabindex="0" aria-label="몽실 — 가계부 담당">
         <div class="bub" data-role="bubble"></div>
@@ -880,6 +950,7 @@
         <div class="bub" data-role="bubble"></div>
         <svg class="body" viewBox="0 0 64 64" aria-hidden="true"><use href="#av-shop"/></svg>
         <span class="nametag">웰컴퓨터7982</span>
+        <span class="livechip" data-live="welcomputer">● 연결 중</span>
       </div>
       <div class="ch" data-id="byeol" style="left:60.4%;top:53.2%" role="button" tabindex="0" aria-label="별이 — 자료·검색 담당">
         <div class="bub" data-role="bubble"></div>
@@ -891,7 +962,7 @@
     <div class="office-legend">
       <span>🤝 대회의실</span><span>🗂️ 비서 데스크 4석</span><span>👑 지휘실</span><span>🖥️ 파트너 자리</span><span>☕ 탕비실</span><span>🛋️ 라운지</span>
     </div>
-    <p class="hint" style="margin-top:11px">💡 캐릭터를 누르면 <b>프로필 · 1:1 지시</b>가 열립니다. 위쪽 <b>움직임</b> 스위치를 끄면 모두 자리로 돌아가 조용히 일해요.</p>
+    <p class="hint" style="margin-top:11px">💡 캐릭터를 누르면 <b>프로필 · 1:1 지시</b>가 열립니다. <b>행복한고구마</b>·<b>웰컴퓨터7982</b>의 상태는 공용 DB에서 6초마다 새로 읽어 옵니다.</p>
   </div>
 
   <div class="card">
@@ -958,7 +1029,78 @@
   </div>
 </section>
 
-<!-- ================= 비서현황 ================= -->
+<!-- ================= 공유 피드 ================= -->
+<section class="panel" id="panel-feed" role="tabpanel" aria-labelledby="tab-feed" hidden>
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><span class="ico">📡</span> 공유 피드</div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <span class="db-chip" id="feedDbState">DB 확인 중</span>
+        <button class="btn sm" id="feedRefresh" type="button">새로고침</button>
+      </div>
+    </div>
+    <p class="hint">행복한고구마와 웰컴퓨터7982가 같은 공용 DB(<b>/office/feed</b>)를 봅니다. 매장 연락·공지·지시가 여기에 쌓이고, 적은 내용은 두 비서가 함께 읽습니다.</p>
+    <form class="feed-form" id="feedForm">
+      <div class="feed-row">
+        <select id="feedTo" aria-label="받는 사람">
+          <option value="all">전체에게</option>
+          <option value="sweetpotato">행복한고구마에게</option>
+          <option value="welcomputer">웰컴퓨터7982에게</option>
+        </select>
+        <select id="feedType" aria-label="종류">
+          <option value="notice">공지</option>
+          <option value="contact">매장 연락</option>
+          <option value="instruction">지시</option>
+          <option value="memo">메모</option>
+        </select>
+      </div>
+      <textarea id="feedText" rows="2" maxlength="300" placeholder="예: 오늘 오후 3시 PC 수리 손님 방문 예정" aria-label="피드에 올릴 내용"></textarea>
+      <button class="btn primary" type="submit">피드에 올리기</button>
+    </form>
+    <div class="feed" id="feedList" aria-live="polite"></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <details class="spec">
+      <summary>공용 DB 규격 (웰컴퓨터7982 피클과 같이 쓰는 약속)</summary>
+      <pre>기본 주소  https://sweetpotato-office-default-rtdb.firebaseio.com/office
+
+/agents/sweetpotato     행복한고구마
+/agents/welcomputer     웰컴퓨터7982
+  name        표시 이름 (예: 웰컴퓨터7982)
+  role        역할 (예: 매장 · PC 파트너)
+  status      online | working | idle | away | offline
+  statusText  한 줄 상태 (예: 3시 수리 손님 응대 중)
+  now         지금 하는 일 (예: PC 견적서 작성)
+  since       이 상태가 된 시각 (ms)
+  updatedAt   마지막으로 쓴 시각 (ms)
+
+/feed                   공유 피드 (POST로 한 줄씩 추가)
+  from        sweetpotato | welcomputer | user
+  to          all | sweetpotato | welcomputer
+  type        notice | contact | instruction | memo
+  text        내용
+  t           시각 (ms)
+
+/memos                  공용 메모 (POST로 추가)
+  by          user | sweetpotato | welcomputer
+  text        내용
+  t           시각 (ms)
+
+상태 바꾸기 예시 (REST)
+curl -X PATCH "https://sweetpotato-office-default-rtdb.firebaseio.com/office/agents/welcomputer.json" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"working","now":"PC 견적서 작성","statusText":"3시 손님 응대 중","updatedAt":1733056000000}'
+
+피드에 한 줄 남기기 예시
+curl -X POST "https://sweetpotato-office-default-rtdb.firebaseio.com/office/feed.json" \
+  -H "Content-Type: application/json" \
+  -d '{"from":"welcomputer","to":"all","type":"contact","text":"문자 문의 1건 · 파워 교체 견적 요청","t":1733056000000}'</pre>
+      <p>개인정보(실명·전화번호·주소·금액)는 이 DB에 쓰지 않습니다. 누구나 읽을 수 있는 공개 주소입니다.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 비서현황 ================= --> -->
 <section class="panel" id="panel-staff" role="tabpanel" aria-labelledby="tab-staff" hidden>
   <div class="summary" id="staffSummary"></div>
   <div class="staff-grid" id="staffGrid"></div>
@@ -968,12 +1110,15 @@
 <section class="panel" id="panel-note" role="tabpanel" aria-labelledby="tab-note" hidden>
   <div class="card">
     <div class="card-head">
-      <div class="card-title"><span class="ico">📝</span> 메모</div>
+      <div class="card-title"><span class="ico">📝</span> 공용 메모</div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <span class="hint" id="noteSaved">자동 저장</span>
-        <button class="btn sm primary" id="noteAdd" type="button">＋ 새 메모</button>
+        <span class="db-chip" id="noteDbState">DB 확인 중</span>
       </div>
     </div>
+    <form class="memo-add" id="memoForm">
+      <textarea id="memoText" rows="2" maxlength="400" placeholder="메모를 적어 두세요. 두 비서가 함께 읽습니다." aria-label="새 메모"></textarea>
+      <button class="btn primary" type="submit">메모 저장</button>
+    </form>
     <div class="notes" id="notes"></div>
   </div>
 </section>
@@ -981,8 +1126,8 @@
 </main>
 
 <footer class="wrap">
-  <div>🍠 <b>고구마 비서실</b> · 지원님 전용 가상 오피스</div>
-  <div>메모·작업·대화는 이 브라우저에만 저장되고 어디로도 보내지지 않아요.</div>
+  <div>🍠 <b>고구마 비서실</b> · 지원님 전용 가상 오피스 · 공용 DB 실시간 연동</div>
+  <div>비서 상태·피드·메모는 공용 Firebase DB에서 6초마다 새로 읽어 오고, 회의실·작업실·움직임 설정은 이 브라우저에만 남습니다.</div>
 </footer>
 
 <!-- ================= 프로필 시트 ================= -->
@@ -1146,6 +1291,176 @@
   }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
+  /* ---------------- 공용 실시간 DB (Firebase Realtime Database) ---------------- */
+  var FDB = 'https://sweetpotato-office-default-rtdb.firebaseio.com/office';
+  var SYNC_MS = 6000;
+  var AGENT_IDS = ['sweetpotato', 'welcomputer'];
+  var AGENT_NAME = { sweetpotato: '행복한고구마', welcomputer: '웰컴퓨터7982' };
+  var AGENT_CHAR = { sweetpotato: 'me', welcomputer: 'shop' };
+  var CHAR_AGENT = { me: 'sweetpotato', shop: 'welcomputer' };
+  var STATUS = {
+    online: { txt: '온라인', cls: 'st-on' },
+    working: { txt: '작업 중', cls: 'st-work' },
+    idle: { txt: '대기', cls: 'st-idle' },
+    away: { txt: '자리 비움', cls: 'st-rest' },
+    offline: { txt: '오프라인', cls: 'st-off' }
+  };
+  var TYPES = { notice: '공지', contact: '매장 연락', instruction: '지시', memo: '메모' };
+  var cloud = { ok: null, at: 0, agents: {}, feed: {}, memos: {}, meta: {} };
+  var syncing = false, syncTimer = null, seedTried = false, lastLive = {};
+
+  function fbGet() {
+    return fetch(FDB + '.json?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function fbWrite(method, path, body) {
+    var opt = { method: method, cache: 'no-store', headers: { 'Content-Type': 'application/json' } };
+    if (body !== undefined && body !== null) opt.body = JSON.stringify(body);
+    return fetch(FDB + path + '.json', opt).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text().then(function (t) {
+        if (!t) return null;
+        try { return JSON.parse(t); } catch (e) { return null; }
+      });
+    });
+  }
+  function seedCloud() {
+    var now = Date.now();
+    return Promise.all([
+      fbWrite('PATCH', '/agents', {
+        sweetpotato: {
+          name: '행복한고구마', role: '대장 · 지휘', status: 'online',
+          statusText: '지원님 지시를 기다리고 있어요', now: '고구마 비서실 공용 DB 세팅', since: now, updatedAt: now
+        },
+        welcomputer: {
+          name: '웰컴퓨터7982', role: '매장 · PC 파트너', status: 'idle',
+          statusText: '매장 연락을 기다리는 중', now: '매장 문의 확인 준비', since: now, updatedAt: now
+        }
+      }),
+      fbWrite('PATCH', '/meta', { schema: 1, createdAt: now, updatedAt: now }),
+      fbWrite('PATCH', '/feed/welcome', {
+        from: 'sweetpotato', to: 'all', type: 'notice',
+        text: '고구마 비서실 공용 DB가 열렸어요. 두 비서의 상태와 매장 연락이 이 피드에 함께 쌓입니다.', t: now
+      })
+    ]);
+  }
+  function syncOnce(loud) {
+    if (syncing) return;
+    syncing = true;
+    var seeded = false;
+    fbGet().then(function (data) {
+      if (!data || typeof data !== 'object' || !data.agents) {
+        if (seedTried) return data;
+        seedTried = true; seeded = true;
+        return seedCloud().then(function () { return fbGet(); });
+      }
+      return data;
+    }).then(function (data) {
+      cloud.ok = true; cloud.at = Date.now();
+      if (data && typeof data === 'object') applyCloud(data);
+      if (seeded) toast('공용 DB에 처음 상태를 올렸어요');
+    }).catch(function (err) {
+      cloud.ok = false;
+      renderDbState();
+      if (loud) toast('공용 DB에 연결하지 못했어요 · ' + String((err && err.message) || err));
+    }).then(function () { syncing = false; });
+  }
+  function startSync() {
+    syncOnce(false);
+    if (syncTimer) clearInterval(syncTimer);
+    syncTimer = setInterval(function () {
+      if (document.hidden) return;
+      syncOnce(false);
+    }, SYNC_MS);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) syncOnce(false); });
+    window.addEventListener('online', function () { syncOnce(false); });
+  }
+  function applyCloud(o) {
+    cloud.agents = (o.agents && typeof o.agents === 'object') ? o.agents : {};
+    cloud.feed = (o.feed && typeof o.feed === 'object') ? o.feed : {};
+    cloud.memos = (o.memos && typeof o.memos === 'object') ? o.memos : {};
+    cloud.meta = (o.meta && typeof o.meta === 'object') ? o.meta : {};
+    renderDbState();
+    renderLive();
+    renderStaff();
+    renderFeed();
+    renderNotes();
+  }
+  function agentOf(id) { var a = cloud.agents[id]; return (a && typeof a === 'object') ? a : null; }
+  function statusOf(id) {
+    var a = agentOf(id);
+    return (a && STATUS[a.status]) ? STATUS[a.status] : { txt: '상태 없음', cls: 'st-off' };
+  }
+  function agentName(k) {
+    if (k === 'user') return '지원 님';
+    var a = agentOf(k);
+    return (a && a.name) || AGENT_NAME[k] || '알 수 없음';
+  }
+  function agoText(ts) {
+    if (!ts) return '기록 없음';
+    var s = Math.max(0, Math.round((Date.now() - Number(ts)) / 1000));
+    if (s < 60) return s + '초 전';
+    if (s < 3600) return Math.round(s / 60) + '분 전';
+    if (s < 86400) return Math.round(s / 3600) + '시간 전';
+    return Math.round(s / 86400) + '일 전';
+  }
+  function whenText(ts) {
+    if (!ts) return '';
+    var d = new Date(Number(ts)), n = new Date();
+    var same = d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+    return same ? hhmm(d.getTime()) : (d.getMonth() + 1) + '/' + d.getDate() + ' ' + hhmm(d.getTime());
+  }
+  function renderDbState() {
+    var txt, cls;
+    if (cloud.ok === null) { txt = 'DB 연결 중…'; cls = ''; }
+    else if (!cloud.ok) { txt = 'DB 연결 끊김'; cls = 'off'; }
+    else { txt = '실시간 · ' + hhmm(cloud.at) + ' 동기화'; cls = 'on'; }
+    ['#dbState', '#feedDbState', '#noteDbState'].forEach(function (sel) {
+      var n = $(sel);
+      if (!n) return;
+      n.textContent = (cls === 'on' ? '● ' : '○ ') + txt;
+      n.className = 'db-chip ' + cls;
+    });
+    var b = $('#dbBadge');
+    if (b) {
+      b.textContent = '';
+      var dot = el('span', 'dotlive');
+      dot.setAttribute('aria-hidden', 'true');
+      if (cloud.ok === false) dot.style.background = '#C46A5A';
+      b.appendChild(dot);
+      b.appendChild(document.createTextNode(' ' + (cloud.ok === null ? '공용 DB 연결 중' : cloud.ok ? '공용 DB 실시간 연결' : '공용 DB 연결 끊김')));
+    }
+  }
+  function postFeed(obj) {
+    obj.t = obj.t || Date.now();
+    return fbWrite('POST', '/feed', obj).then(function () {
+      return syncOnce(true);
+    }).catch(function () {
+      toast('피드를 올리지 못했어요 · 연결을 확인해 주세요');
+    });
+  }
+  function renderLive() {
+    AGENT_IDS.forEach(function (id) {
+      var a = agentOf(id), st = statusOf(id);
+      var ch = $('.ch[data-id="' + AGENT_CHAR[id] + '"]');
+      var chip = ch ? $('.livechip', ch) : null;
+      if (chip) {
+        var fresh = a && a.updatedAt && (Date.now() - Number(a.updatedAt) < 10 * 60 * 1000);
+        chip.textContent = '● ' + (a ? st.txt : '확인 중');
+        chip.className = 'livechip ' + (a ? st.cls : 'st-off');
+        chip.style.opacity = a ? (fresh ? '1' : '.72') : '.8';
+        chip.title = a ? ((a.statusText || '') + (a.updatedAt ? ' · ' + agoText(a.updatedAt) : '')) : '공용 DB에서 상태를 읽는 중';
+      }
+      var sig = a ? [a.status, a.statusText, a.now, a.updatedAt].join('|') : '';
+      if (lastLive[id] !== undefined && lastLive[id] !== sig && a) {
+        say(AGENT_CHAR[id], (a.now || a.statusText || st.txt), 6000);
+      }
+      lastLive[id] = sig;
+    });
+  }
+
   var toastEl = null, toastTimer = null;
   function toast(msg) {
     if (!toastEl) {
@@ -1160,7 +1475,7 @@
   }
 
   /* ---------------- 탭 ---------------- */
-  var TABS = ['map', 'meet', 'board', 'staff', 'note'];
+  var TABS = ['map', 'meet', 'board', 'feed', 'staff', 'note'];
   function showTab(id, focus) {
     if (TABS.indexOf(id) < 0) id = 'map';
     TABS.forEach(function (t) {
@@ -1237,6 +1552,11 @@
     c.bubT = setTimeout(function () { c.bub.classList.remove('on'); }, ms || 4200);
   }
   function poke(id) {
+    var aid = CHAR_AGENT[id], a = aid ? agentOf(aid) : null;
+    if (a && chars[id] && chars[id].bub) {
+      say(id, a.now || a.statusText || statusOf(aid).txt, 3600);
+      return;
+    }
     if (chars[id] && chars[id].bub) {
       chars[id].bub.textContent = pick(STAFF[id].bubbles);
       chars[id].bub.classList.add('on');
@@ -1246,6 +1566,8 @@
   }
   function wander() {
     ['me'].concat(ORDER, ['shop']).forEach(function (id) {
+      var aid = CHAR_AGENT[id], a = aid ? agentOf(aid) : null;
+      if (a && (a.status === 'working' || a.status === 'online')) { moveTo(id, 'home'); return; }
       if (Math.random() < 0.45) return;              /* 일부는 자리 지킴 */
       if (Math.random() < 0.3) { moveTo(id, 'home'); return; }
       moveTo(id, Math.floor(Math.random() * STAFF[id].way.length));
@@ -1254,7 +1576,8 @@
   function chatter() {
     var ids = ['me'].concat(ORDER, ['shop']);
     var id = pick(ids);
-    say(id, pick(STAFF[id].bubbles), 5000);
+    var aid = CHAR_AGENT[id], a = aid ? agentOf(aid) : null;
+    say(id, a ? (a.now || a.statusText || statusOf(aid).txt) : pick(STAFF[id].bubbles), 5000);
   }
   function setMotion(on, silent) {
     db.motion = !!on; save();
@@ -1400,6 +1723,15 @@
     var t = targetId || guessTarget(text);
     addMsg('user', text);
     renderChat();
+    var aid = CHAR_AGENT[t];
+    if (aid) {
+      postFeed({ from: 'user', to: aid, type: 'instruction', text: text });
+      setTimeout(function () {
+        addMsg(t, '📡 공용 DB에 지시를 남겼어요. ' + agentName(aid) + '이(가) 확인하면 상태와 피드에 보여요.', undefined, 'db');
+        renderChat();
+      }, 420);
+      return;
+    }
     setTimeout(function () {
       addMsg(t, makeReply(t, text));
       renderChat();
@@ -1528,6 +1860,36 @@
     if (s.todo > 0 || s.done > 0) return { cls: 'st-idle', txt: '대기', tone: '#8A6516' };
     return { cls: 'st-rest', txt: '휴식', tone: '#3A6C93' };
   }
+  function gridHead(t) { return el('div', 'grid-head', t); }
+  function liveCard(id) {
+    var a = agentOf(id), st = statusOf(id), s = STAFF[AGENT_CHAR[id]];
+    var card = el('div', 'staff live');
+    var top = el('div', 'staff-top');
+    var av = el('div', 'avatar');
+    av.style.background = id === 'sweetpotato' ? '#FCE4EC' : '#FBF3E4';
+    av.style.borderColor = id === 'sweetpotato' ? '#F6D5E1' : '#EADFCB';
+    av.appendChild(svgUse(s.icon));
+    top.appendChild(av);
+    var h = el('div');
+    h.appendChild(el('h4', null, (a && a.name) || AGENT_NAME[id]));
+    h.appendChild(el('div', 'role', (a && a.role) || s.role));
+    top.appendChild(h);
+    card.appendChild(top);
+
+    var chip = el('span', 'status-chip ' + st.cls, '● ' + st.txt);
+    chip.style.alignSelf = 'flex-start';
+    card.appendChild(chip);
+
+    var nowBox = el('div', 'nowline');
+    nowBox.appendChild(el('span', null, '지금 하는 일'));
+    nowBox.appendChild(document.createTextNode((a && a.now) || '아직 올라온 일이 없어요'));
+    card.appendChild(nowBox);
+
+    if (a && a.statusText) card.appendChild(el('div', 'upd', a.statusText));
+    card.appendChild(el('div', 'upd', (a && a.updatedAt) ? '마지막 갱신 ' + agoText(a.updatedAt) + ' · ' + whenText(a.updatedAt) : 'DB에 올라온 상태가 없어요'));
+    card.appendChild(el('div', 'path', '/office/agents/' + id));
+    return card;
+  }
   function renderStaff() {
     var grid = $('#staffGrid'), sum = $('#staffSummary');
     var meet = $('#meetCount');
@@ -1543,7 +1905,9 @@
     });
     if (sum) {
       sum.textContent = '';
-      [['함께 일하는 인원', all.length, '명'], ['대기', todo, '건'], ['진행 중', doing, '건'], ['완료', done, '건']].forEach(function (r) {
+      var liveN = 0;
+      AGENT_IDS.forEach(function (id) { if (cloud.agents[id]) liveN++; });
+      [['실시간 연동', liveN + '/2', '명'], ['함께 일하는 인원', all.length, '명'], ['대기', todo, '건'], ['완료', done, '건']].forEach(function (r) {
         var d = el('div', 'sum');
         var sEl = el('span', null, r[0]);
         var b = el('b', 'num');
@@ -1554,13 +1918,18 @@
         sum.appendChild(d);
       });
     }
-    all.forEach(function (id) {
+
+    grid.appendChild(gridHead('실시간 연동 · 공용 DB'));
+    AGENT_IDS.forEach(function (id) { grid.appendChild(liveCard(id)); });
+    grid.appendChild(gridHead('오피스 서브 비서 · 이 화면 전용'));
+
+    ORDER.forEach(function (id) {
       var s = STAFF[id], st = staffStatus(id), stats = staffStats(id);
       var card = el('div', 'staff');
       var top = el('div', 'staff-top');
       var av = el('div', 'avatar');
-      av.style.background = id === 'me' ? '#FCE4EC' : '#FBF3E4';
-      av.style.borderColor = id === 'me' ? '#F6D5E1' : '#EADFCB';
+      av.style.background = '#FBF3E4';
+      av.style.borderColor = '#EADFCB';
       av.appendChild(svgUse(s.icon));
       top.appendChild(av);
       var h = el('div');
@@ -1597,52 +1966,172 @@
     });
   }
 
-  /* ---------------- 메모 ---------------- */
+  /* ---------------- 공유 피드 ---------------- */
+  var feedBox = $('#feedList');
+  function feedItems() {
+    var arr = [];
+    Object.keys(cloud.feed || {}).forEach(function (k) {
+      var v = cloud.feed[k];
+      if (!v || typeof v !== 'object') return;
+      arr.push({
+        key: k, from: v.from || 'sweetpotato', to: v.to || 'all',
+        type: v.type || 'notice', text: String(v.text || ''), t: Number(v.t) || 0
+      });
+    });
+    arr.sort(function (a, b) { return b.t - a.t; });
+    return arr.slice(0, 60);
+  }
+  function feedNode(it) {
+    var row = el('div', 'fitem' + (it.from === 'user' ? ' mine' : ''));
+    var av = el('div', 'av');
+    var holder = it.from !== 'user' && STAFF[AGENT_CHAR[it.from]];
+    if (holder) av.appendChild(svgUse(holder.icon));
+    else av.textContent = '지';
+    row.appendChild(av);
+    var body = el('div', 'fbody');
+    var head = el('div', 'fhead');
+    head.appendChild(el('span', 'nm', agentName(it.from)));
+    head.appendChild(el('span', 'ftype ' + it.type, TYPES[it.type] || it.type));
+    head.appendChild(el('span', null, it.to === 'all' ? '→ 전체' : '→ ' + agentName(it.to)));
+    head.appendChild(el('span', 'tm', it.t ? whenText(it.t) : ''));
+    body.appendChild(head);
+    body.appendChild(el('div', 'ftext', it.text));
+    row.appendChild(body);
+    return row;
+  }
+  var feedSig = '';
+  function renderFeed() {
+    if (!feedBox) return;
+    if (cloud.ok === null) {
+      if (feedSig === 'loading') return;
+      feedSig = 'loading';
+      feedBox.textContent = '';
+      feedBox.appendChild(el('div', 'empty', '공용 DB에서 피드를 불러오는 중…'));
+      return;
+    }
+    var items = feedItems();
+    var sig = items.map(function (x) { return x.key + ':' + x.t + ':' + x.text + ':' + x.type + ':' + x.to; }).join('|');
+    if (sig === feedSig && feedBox.children.length) return;
+    feedSig = sig;
+    feedBox.textContent = '';
+    if (!items.length) { feedBox.appendChild(el('div', 'empty', '아직 올라온 소식이 없어요. 첫 소식을 남겨 보세요.')); return; }
+    items.forEach(function (it) { feedBox.appendChild(feedNode(it)); });
+  }
+  var feedForm = $('#feedForm');
+  if (feedForm) feedForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ta = $('#feedText');
+    var v = ta.value.trim();
+    if (!v) { ta.focus(); return; }
+    var btn = feedForm.querySelector('button[type=submit]');
+    if (btn) btn.disabled = true;
+    postFeed({ from: 'user', to: $('#feedTo').value, type: $('#feedType').value, text: v }).then(function () {
+      if (btn) btn.disabled = false;
+      ta.value = '';
+      toast('공용 피드에 올렸어요');
+    });
+  });
+  var feedRefresh = $('#feedRefresh');
+  if (feedRefresh) feedRefresh.addEventListener('click', function () { syncOnce(true); toast('DB에서 다시 읽어 왔어요'); });
+
+  /* ---------------- 공용 메모 ---------------- */
   var notesBox = $('#notes');
-  var noteSaveLabel = $('#noteSaved');
-  function noteNode(n, i) {
+  function memoByLabel(by) {
+    if (by === 'user' || !by) return '지원 님';
+    return agentName(by);
+  }
+  function memoItems() {
+    var arr = [];
+    Object.keys(cloud.memos || {}).forEach(function (k) {
+      var v = cloud.memos[k];
+      if (!v || typeof v !== 'object') return;
+      arr.push({ key: k, text: String(v.text || ''), by: v.by || 'user', t: Number(v.t) || 0 });
+    });
+    arr.sort(function (a, b) { return b.t - a.t; });
+    return arr;
+  }
+  function memoNode(m, i) {
     var d = el('div', 'note n' + (i % 5));
     var ta = el('textarea');
-    ta.value = n.text || '';
+    var pendingTimer = null;
+    ta.value = m.text;
     ta.placeholder = '여기에 적어 두세요…';
     ta.setAttribute('aria-label', '메모 ' + (i + 1));
+    function saveNow() {
+      if (pendingTimer) { clearTimeout(pendingTimer); pendingTimer = null; }
+      var f0 = $('.nt', d);
+      if (f0) f0.textContent = '저장 중…';
+      fbWrite('PATCH', '/memos/' + m.key, { text: m.text, t: Date.now(), by: 'user' }).then(function () {
+        var f2 = $('.nt', d);
+        if (f2) f2.textContent = 'DB 저장 · ' + hhmm(Date.now());
+      }).catch(function () {
+        var f3 = $('.nt', d);
+        if (f3) f3.textContent = '저장 실패';
+      });
+    }
     ta.addEventListener('input', function () {
-      n.text = ta.value;
-      n.t = Date.now();
-      save();
-      var f = $('.nt', d);
-      if (f) f.textContent = '방금 저장됨';
-      if (noteSaveLabel) noteSaveLabel.textContent = '저장됨 · ' + hhmm(Date.now());
+      m.text = ta.value;
+      if (pendingTimer) clearTimeout(pendingTimer);
+      pendingTimer = setTimeout(saveNow, 900);
     });
+    ta.addEventListener('blur', function () { if (pendingTimer) saveNow(); });
     d.appendChild(ta);
-    var foot = el('div', 'foot');
-    foot.appendChild(el('span', 'nt', n.t ? hhmm(n.t) + ' 저장' : '새 메모'));
     var del = el('button', 'del', '지우기');
     del.type = 'button';
     del.addEventListener('click', function () {
-      if (!window.confirm('이 메모를 지울까요?')) return;
-      db.notes = db.notes.filter(function (x) { return x !== n; });
-      save(); renderNotes(); toast('메모를 지웠어요');
+      if (!window.confirm('이 메모를 지울까요? 공용 DB에서도 지워집니다.')) return;
+      fbWrite('DELETE', '/memos/' + m.key).then(function () {
+        toast('메모를 지웠어요');
+        syncOnce(true);
+      }).catch(function () { toast('메모를 지우지 못했어요'); });
     });
+    var foot = el('div', 'foot');
+    var meta = el('span');
+    meta.appendChild(el('span', 'by', memoByLabel(m.by)));
+    meta.appendChild(document.createTextNode(' · ' + (m.t ? whenText(m.t) : '방금')));
+    foot.appendChild(meta);
+    var nt = el('span', 'nt', '');
+    foot.appendChild(nt);
     foot.appendChild(del);
     d.appendChild(foot);
     return d;
   }
+  var notesSig = '';
   function renderNotes() {
     if (!notesBox) return;
-    notesBox.textContent = '';
-    if (!db.notes.length) {
-      notesBox.appendChild(el('div', 'empty', '＋ 새 메모로 첫 장을 붙여 보세요'));
+    if (notesBox.contains(document.activeElement)) return;   /* 입력 중에는 다시 그리지 않음 */
+    if (cloud.ok === null) {
+      if (notesSig === 'loading') return;
+      notesSig = 'loading';
+      notesBox.textContent = '';
+      notesBox.appendChild(el('div', 'empty', '공용 DB에서 메모를 불러오는 중…'));
       return;
     }
-    db.notes.forEach(function (n, i) { notesBox.appendChild(noteNode(n, i)); });
+    var items = memoItems();
+    var sig = items.map(function (x) { return x.key + ':' + x.t + ':' + x.text; }).join('|');
+    if (sig === notesSig && notesBox.children.length) return;
+    notesSig = sig;
+    notesBox.textContent = '';
+    if (!items.length) { notesBox.appendChild(el('div', 'empty', '아직 메모가 없어요. 위에 적고 저장을 눌러 보세요.')); return; }
+    items.forEach(function (m, i) { notesBox.appendChild(memoNode(m, i)); });
   }
-  var noteAdd = $('#noteAdd');
-  if (noteAdd) noteAdd.addEventListener('click', function () {
-    db.notes.unshift({ text: '', t: Date.now() });
-    save(); renderNotes();
-    var first = notesBox.querySelector('textarea');
-    if (first) first.focus();
+  var memoForm = $('#memoForm');
+  if (memoForm) memoForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ta = $('#memoText');
+    var v = ta.value.trim();
+    if (!v) { ta.focus(); return; }
+    var btn = memoForm.querySelector('button[type=submit]');
+    if (btn) btn.disabled = true;
+    fbWrite('POST', '/memos', { text: v, by: 'user', t: Date.now() }).then(function () {
+      if (btn) btn.disabled = false;
+      ta.value = '';
+      toast('공용 DB에 메모를 저장했어요');
+      syncOnce(true);
+    }).catch(function () {
+      if (btn) btn.disabled = false;
+      toast('메모를 저장하지 못했어요 · 연결을 확인해 주세요');
+    });
   });
 
   /* ---------------- 프로필 시트 ---------------- */
@@ -1650,10 +2139,12 @@
   function openSheet(id) {
     if (!STAFF[id] || !sheet) return;
     sheetId = id;
-    var s = STAFF[id], st = staffStatus(id), stats = staffStats(id);
-    $('#sheetName').textContent = s.name;
+    var s = STAFF[id], aid = CHAR_AGENT[id], a = aid ? agentOf(aid) : null;
+    var st = aid ? statusOf(aid) : staffStatus(id);
+    var stats = staffStats(id);
+    $('#sheetName').textContent = (a && a.name) || s.name;
     var seat = id === 'me' ? '지휘 담당' : (id === 'shop' ? '업무 파트너 자리' : '비서 ' + (ORDER.indexOf(id) + 1) + '호');
-    $('#sheetRole').textContent = s.role + ' · ' + seat;
+    $('#sheetRole').textContent = ((a && a.role) || s.role) + ' · ' + seat;
     var av = $('#sheetAv');
     av.textContent = '';
     av.style.background = id === 'me' ? '#FCE4EC' : '#FBF3E4';
@@ -1668,11 +2159,19 @@
       kv.appendChild(dt); kv.appendChild(dd);
     }
     row('현재 상태', null, st.txt);
-    row('오늘 처리', stats.done + '건');
-    row('맡은 일', stats.todo + '건 대기 · ' + stats.doing + '건 진행');
-    row('담당 업무', s.duties.join(' · '));
+    if (aid) {
+      row('지금 하는 일', (a && a.now) || '올라온 내용 없음');
+      row('한 줄 상태', (a && a.statusText) || '—');
+      row('마지막 갱신', (a && a.updatedAt) ? agoText(a.updatedAt) + ' · ' + whenText(a.updatedAt) : '기록 없음');
+      row('DB 경로', '/office/agents/' + aid);
+    } else {
+      row('오늘 처리', stats.done + '건');
+      row('맡은 일', stats.todo + '건 대기 · ' + stats.doing + '건 진행');
+      row('담당 업무', s.duties.join(' · '));
+    }
     var ta = $('#sheetNote');
     ta.value = db.memos[id] || '';
+    ta.placeholder = aid ? ('예: 오늘 오후 매장 문의 들어오면 알려 줘') : '예: 내일 아침 9시 브리핑 챙겨 줘';
     $('#sheetSaved').textContent = '';
     sheet.classList.add('open');
     sheet.setAttribute('aria-hidden', 'false');
@@ -1691,16 +2190,23 @@
       if (!sheetId) return;
       db.memos[sheetId] = $('#sheetNote').value;
       save();
-      $('#sheetSaved').textContent = '메모 저장됨';
-      toast(STAFF[sheetId].name + '에게 메모를 남겼어요');
+      $('#sheetSaved').textContent = '기기에 임시 저장됨';
+      toast(STAFF[sheetId].name + '에게 남긴 내 메모를 저장했어요');
     });
     $('#sheetSend').addEventListener('click', function () {
       if (!sheetId) return;
       var v = $('#sheetNote').value.trim();
-      var id = sheetId;
+      var id = sheetId, aid = CHAR_AGENT[id];
+      if (!v) { toast('보낼 지시를 적어 주세요'); return; }
       db.memos[id] = v; save();
       closeSheet();
-      if (!v) { toast('보낼 지시를 적어 주세요'); return; }
+      if (aid) {
+        postFeed({ from: 'user', to: aid, type: 'instruction', text: v });
+        pushTask(v.replace(/^@\S+\s*/, '').slice(0, 60), id, 'todo', '지시');
+        showTab('feed');
+        toast('공용 DB에 지시를 남겼어요 · ' + agentName(aid));
+        return;
+      }
       showTab('meet');
       deliver(v, id);
       pushTask(v.replace(/^@\S+\s*/, '').slice(0, 60), id, 'todo', '지시');
@@ -1772,10 +2278,13 @@
   renderChat();
   renderBoard();
   renderStaff();
+  renderFeed();
   renderNotes();
+  renderDbState();
   refreshOfficeCounts();
   setMotion(db.motion, true);
   showTab(db.tab || 'map');
+  startSync();
 })();
 </script>
 </body>

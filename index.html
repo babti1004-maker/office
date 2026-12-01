@@ -1886,9 +1886,9 @@ curl -X POST "https://sweetpotato-office-default-rtdb.firebaseio.com/office/feed
     nowBox.appendChild(document.createTextNode((a && a.now) || '아직 올라온 일이 없어요'));
     card.appendChild(nowBox);
 
-    if (a && a.statusText) card.appendChild(el('div', 'upd', a.statusText));
     var seeded = a && a.source === 'seed';
-    card.appendChild(el('div', 'upd', seeded ? '아직 ' + ((a && a.name) || AGENT_NAME[id]) + ' 쪽에서 올린 상태가 없어 기본값을 보여 줍니다' : ((a && a.updatedAt) ? '마지막 갱신 ' + agoText(a.updatedAt) + ' · ' + whenText(a.updatedAt) : 'DB에 올라온 상태가 없어요')));
+    if (a && a.statusText && !seeded) card.appendChild(el('div', 'upd', a.statusText));
+    card.appendChild(el('div', 'upd', seeded ? '아직 ' + ((a && a.name) || AGENT_NAME[id]) + ' 쪽에서 직접 올린 상태가 없어 기본값을 보여 줍니다' : ((a && a.updatedAt) ? '마지막 갱신 ' + agoText(a.updatedAt) + ' · ' + whenText(a.updatedAt) : 'DB에 올라온 상태가 없어요')));
     card.appendChild(el('div', 'path', '/office/agents/' + id));
     return card;
   }

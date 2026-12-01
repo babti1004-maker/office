@@ -1531,7 +1531,7 @@
   function renderStaff() {
     var grid = $('#staffGrid'), sum = $('#staffSummary');
     var meet = $('#meetCount');
-    if (meet) meet.textContent = '참석 ' + (2 + ORDER.length + 1) + '명';
+    if (meet) meet.textContent = '참석 ' + (1 + ORDER.length + 1) + '명';
     if (!grid) return;
     grid.textContent = '';
     var all = ['me'].concat(ORDER, ['shop']);

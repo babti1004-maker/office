@@ -1728,7 +1728,7 @@ curl -X POST "https://sweetpotato-office-default-rtdb.firebaseio.com/office/feed
     if (aid) {
       postFeed({ from: 'user', to: aid, type: 'instruction', text: text });
       setTimeout(function () {
-        addMsg(t, '📡 공용 DB에 지시를 남겼어요. ' + agentName(aid) + '이(가) 확인하면 상태와 피드에 보여요.', undefined, 'db');
+        addMsg(t, '📡 공용 DB에 지시를 남겼어요. ' + agentName(aid) + '가 확인하면 상태와 피드에 보여요.', undefined, 'db');
         renderChat();
       }, 420);
       return;

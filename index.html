@@ -851,7 +851,7 @@
       <span class="room-label" style="left:2.4%;top:16.5%"><span class="e">🤝</span> 대회의실</span>
       <span class="room-label" style="left:36.6%;top:12.6%"><span class="e">🗂️</span> 비서 데스크 · 4석</span>
       <span class="room-label" style="left:71.2%;top:12.4%"><span class="e">👑</span> 지휘실</span>
-      <span class="room-label" style="left:52.4%;top:89.2%"><span class="e">🖥️</span> 파트너 자리 · PC</span>
+      <span class="room-label" style="left:52.4%;top:90%"><span class="e">🖥️</span> 파트너 자리 · PC</span>
       <span class="room-label" style="left:71.2%;top:55.4%"><span class="e">☕</span> 탕비실</span>
       <span class="room-label" style="left:71.2%;top:73.4%"><span class="e">🛋️</span> 라운지</span>
 
@@ -914,7 +914,7 @@
     <div class="card-head">
       <div class="card-title"><span class="ico">💬</span> 회의실</div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-        <span class="count-pill" style="background:#FCE4EC;color:#A64B72">참석 5명</span>
+        <span class="count-pill" id="meetCount" style="background:#FCE4EC;color:#A64B72">참석 6명</span>
         <button class="btn sm" id="chatClear" type="button">기록 비우기</button>
       </div>
     </div>
@@ -1050,7 +1050,7 @@
     shop: {
       name: '웰컴퓨터7982', role: '매장 · PC 파트너', icon: 'av-shop',
       duties: ['매장 업무 공유', 'PC·견적 문의', '수리·납품 일정'],
-      home: { l: 60.4, t: 78.5 },
+      home: { l: 60.4, t: 75.4 },
       way: [{ l: 51.6, t: 62 }, { l: 80, t: 70.5 }, { l: 18, t: 83 }],
       lines: ['매장 쪽 일정은 저한테 물어봐 주세요.', '견적서랑 납품 일정 챙겨 둘게요.', 'PC 문의는 언제든 넘겨 주세요.'],
       bubbles: ['매장 준비 중이에요', '견적서 정리 완료!', 'PC 문의 대기 중']
@@ -1530,6 +1530,8 @@
   }
   function renderStaff() {
     var grid = $('#staffGrid'), sum = $('#staffSummary');
+    var meet = $('#meetCount');
+    if (meet) meet.textContent = '참석 ' + (2 + ORDER.length + 1) + '명';
     if (!grid) return;
     grid.textContent = '';
     var all = ['me'].concat(ORDER, ['shop']);

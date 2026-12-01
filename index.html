@@ -632,8 +632,11 @@
           <rect x="156" y="286" width="46" height="20" rx="4" fill="#FFFDF4" opacity=".8"/>
           <g><ellipse cx="180" cy="360" rx="17" ry="9" fill="#C99A66"/><ellipse cx="180" cy="356" rx="15" ry="12" fill="#8FB98A"/><ellipse cx="174" cy="350" rx="7" ry="6" fill="#A6CBA0"/></g>
           <g><rect x="196" y="420" width="34" height="26" rx="4" fill="#F6EEDC"/><circle cx="162" cy="432" r="8" fill="#FFFBF0" stroke="#DCC9A8" stroke-width="2"/></g>
-          <!-- nameplate -->
-          <rect x="128" y="196" width="104" height="12" rx="6" fill="#4A3A30" opacity=".9"/>
+          <!-- head chairs -->
+          <g fill="#F3E6CC" stroke="#D6BF9C" stroke-width="2">
+            <rect x="150" y="182" width="60" height="24" rx="12"/>
+            <rect x="150" y="480" width="60" height="24" rx="12"/>
+          </g>
         </g>
 
         <!-- ===== 비서 데스크 4석 ===== -->
@@ -695,12 +698,14 @@
             <ellipse cx="516" cy="328" rx="20" ry="12" fill="#9CC498" opacity=".9"/>
             <ellipse cx="508" cy="324" rx="9" ry="7" fill="#B5D9AF"/>
           </g>
-          <!-- whiteboard -->
+          <!-- notice board on legs -->
           <g>
-            <rect x="452" y="492" width="126" height="62" rx="6" fill="#FFFDF7" stroke="#D6C3A2" stroke-width="3"/>
-            <line x1="470" y1="508" x2="556" y2="508" stroke="#C9D6C0" stroke-width="3" stroke-linecap="round"/>
-            <line x1="470" y1="520" x2="540" y2="520" stroke="#E0C9C9" stroke-width="3" stroke-linecap="round"/>
-            <line x1="470" y1="532" x2="530" y2="532" stroke="#CBD5E0" stroke-width="3" stroke-linecap="round"/>
+            <line x1="404" y1="556" x2="416" y2="524" stroke="#C7AE85" stroke-width="4" stroke-linecap="round"/>
+            <line x1="450" y1="556" x2="438" y2="524" stroke="#C7AE85" stroke-width="4" stroke-linecap="round"/>
+            <rect x="376" y="486" width="86" height="46" rx="6" fill="#FFFDF7" stroke="#D6C3A2" stroke-width="3"/>
+            <line x1="392" y1="500" x2="446" y2="500" stroke="#C9D6C0" stroke-width="3" stroke-linecap="round"/>
+            <line x1="392" y1="510" x2="436" y2="510" stroke="#E0C9C9" stroke-width="3" stroke-linecap="round"/>
+            <line x1="392" y1="520" x2="428" y2="520" stroke="#CBD5E0" stroke-width="3" stroke-linecap="round"/>
           </g>
         </g>
 
@@ -781,9 +786,9 @@
 
         <!-- printer -->
         <g>
-          <rect x="480" y="572" width="70" height="30" rx="6" fill="#E9E4D7" stroke="#CFC7B4" stroke-width="2"/>
-          <rect x="492" y="566" width="46" height="10" rx="4" fill="#DCD6C7" stroke="#CFC7B4" stroke-width="1.6"/>
-          <circle cx="538" cy="588" r="4" fill="#B6D3B8"/>
+          <rect x="572" y="574" width="70" height="30" rx="6" fill="#E9E4D7" stroke="#CFC7B4" stroke-width="2"/>
+          <rect x="584" y="568" width="46" height="10" rx="4" fill="#DCD6C7" stroke="#CFC7B4" stroke-width="1.6"/>
+          <circle cx="630" cy="590" r="4" fill="#B6D3B8"/>
         </g>
 
         <!-- plants along meeting room -->
@@ -958,7 +963,7 @@
       name: '행복한고구마', role: '대장 · 지휘', icon: 'av-me',
       duties: ['비서실 총괄', '지원님 지시 전달', '회의 소집'],
       home: { l: 85, t: 29.6 },
-      way: [{ l: 79, t: 32 }, { l: 90.5, t: 30.6 }, { l: 86, t: 33 }],
+      way: [{ l: 79, t: 52 }, { l: 92, t: 50 }, { l: 88.5, t: 26 }],
       lines: ['제가 지휘할게요! 편하게 말씀하세요 😊', '지원님, 오늘도 잘 부탁드려요!', '비서들 모두 대기 중이에요.'],
       bubbles: ['오늘도 화이팅!', '다들 수고 많아요~', '지원님 뭐 하실까?']
     },
@@ -966,7 +971,7 @@
       name: '몽실', role: '가계부 담당', icon: 'av-mong',
       duties: ['가계부 정리', '지출 분류', '영수증 확인'],
       home: { l: 42.8, t: 25.4 },
-      way: [{ l: 78, t: 60.5 }, { l: 16.5, t: 56 }, { l: 81, t: 79 }, { l: 42.8, t: 25.4 }],
+      way: [{ l: 5.2, t: 52 }, { l: 51.6, t: 42 }, { l: 80, t: 70.5 }],
       lines: ['가계부는 제가 맡고 있어요. 정리 끝났습니다!', '이번 주 지출도 가지런히 정리해 뒀어요.', '영수증만 주시면 바로 분류할게요.'],
       bubbles: ['가계부 정리 중이에요', '이번 주 지출 순항!', '영수증 정리 끝!']
     },
@@ -974,7 +979,7 @@
       name: '콩이', role: '메일 · 일정 담당', icon: 'av-kong',
       duties: ['메일 확인·정리', '일정·알람 관리', '아침 브리핑'],
       home: { l: 60.4, t: 25.4 },
-      way: [{ l: 24, t: 30 }, { l: 84, t: 61 }, { l: 60.4, t: 25.4 }],
+      way: [{ l: 18, t: 83 }, { l: 51.6, t: 62 }, { l: 91, t: 86 }],
       lines: ['메일과 일정은 제가 챙길게요.', '아침 브리핑은 8시에 올려 둘게요.', '안 읽은 메일은 제가 정리해 뒀어요.'],
       bubbles: ['안 읽은 메일 3통이에요', '내일 일정 확인했어요', '브리핑 준비 완료']
     },
@@ -982,7 +987,7 @@
       name: '토리', role: '예매 · 알림 담당', icon: 'av-tor',
       duties: ['예매·티켓 대기', '시각 알람', '마감일 추적'],
       home: { l: 42.8, t: 59.6 },
-      way: [{ l: 74, t: 60 }, { l: 17, t: 38 }, { l: 88, t: 79 }, { l: 42.8, t: 59.6 }],
+      way: [{ l: 5.2, t: 52 }, { l: 80, t: 70.5 }, { l: 91, t: 86 }],
       lines: ['알림은 놓치지 않게 제가 맞춰 둘게요!', '예매 열리는 시각 10분 전에 알려드릴게요.', '티켓·마감일 모두 추적 중이에요.'],
       bubbles: ['예매 알림 대기 중!', '티켓 오픈 10분 전!', '알람 맞춰 뒀어요']
     },
@@ -990,7 +995,7 @@
       name: '별이', role: '자료 · 검색 담당', icon: 'av-byeol',
       duties: ['자료 조사·요약', '검색·비교', '읽을거리 추천'],
       home: { l: 60.4, t: 59.6 },
-      way: [{ l: 30, t: 78 }, { l: 88, t: 60 }, { l: 60.4, t: 59.6 }],
+      way: [{ l: 18, t: 83 }, { l: 51.6, t: 42 }, { l: 79, t: 52 }],
       lines: ['궁금한 건 저한테 물어봐 주세요.', '자료 찾아서 세 줄로 정리해 드릴게요.', '검색 결과 중 쓸 만한 것만 골라 뒀어요.'],
       bubbles: ['자료 조사 중이에요', '검색 결과 5건 정리!', '궁금한 거 있으세요?']
     }
@@ -1174,11 +1179,9 @@
   }
   function wander() {
     ORDER.concat(['me']).forEach(function (id) {
-      if (Math.random() < 0.42) return;           /* 일부는 자리 지킴 */
-      var s = STAFF[id], n = 0;
-      if (id === 'me') n = s.way.length;
-      else n = Math.max(1, s.way.length - 1);     /* 마지막은 복귀 지점 */
-      moveTo(id, Math.floor(Math.random() * n));
+      if (Math.random() < 0.45) return;              /* 일부는 자리 지킴 */
+      if (Math.random() < 0.3) { moveTo(id, 'home'); return; }
+      moveTo(id, Math.floor(Math.random() * STAFF[id].way.length));
     });
   }
   function chatter() {
@@ -1393,15 +1396,15 @@
     var idx = COLS.indexOf(t.col);
     if (idx > 0) {
       var back = el('button', null, '←');
-      back.type = 'button'; back.title = COLNAME[COLS[idx - 1]] + '으로';
-      back.setAttribute('aria-label', t.title + ' ' + COLNAME[COLS[idx - 1]] + '으로 옮기기');
+      back.type = 'button'; back.title = COLNAME[COLS[idx - 1]] + ' 칸으로';
+      back.setAttribute('aria-label', t.title + ' → ' + COLNAME[COLS[idx - 1]] + ' 칸으로 옮기기');
       back.addEventListener('click', function () { t.col = COLS[idx - 1]; save(); renderBoard(); refreshOfficeCounts(); renderStaff(); });
       acts.appendChild(back);
     }
     if (idx < COLS.length - 1) {
       var fwd = el('button', null, '→');
-      fwd.type = 'button'; fwd.title = COLNAME[COLS[idx + 1]] + '으로';
-      fwd.setAttribute('aria-label', t.title + ' ' + COLNAME[COLS[idx + 1]] + '으로 옮기기');
+      fwd.type = 'button'; fwd.title = COLNAME[COLS[idx + 1]] + ' 칸으로';
+      fwd.setAttribute('aria-label', t.title + ' → ' + COLNAME[COLS[idx + 1]] + ' 칸으로 옮기기');
       fwd.addEventListener('click', function () { t.col = COLS[idx + 1]; save(); renderBoard(); refreshOfficeCounts(); renderStaff(); });
       acts.appendChild(fwd);
     }

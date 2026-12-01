@@ -1305,11 +1305,16 @@
   function scrollChat() {
     if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
   }
-  function guessTarget(text) {
-    var map = [['행복한고구마', 'me'], ['몽실', 'mong'], ['콩이', 'kong'], ['토리', 'tor'], ['별이', 'byeol']];
-    for (var i = 0; i < map.length; i++) {
-      if (text.indexOf('@' + map[i][0]) >= 0 || text.indexOf(map[i][0]) >= 0) return map[i][1];
+  var NAME_MAP = [['행복한고구마', 'me'], ['몽실', 'mong'], ['콩이', 'kong'], ['토리', 'tor'], ['별이', 'byeol']];
+  function namedTarget(text) {
+    for (var i = 0; i < NAME_MAP.length; i++) {
+      if (text.indexOf(NAME_MAP[i][0]) >= 0) return NAME_MAP[i][1];
     }
+    return null;
+  }
+  function guessTarget(text) {
+    var named = namedTarget(text);
+    if (named) return named;
     if (/가계부|지출|영수증|돈|예산/.test(text)) return 'mong';
     if (/메일|일정|브리핑|알람|약속|마감/.test(text)) return 'kong';
     if (/예매|티켓|공연|예약|알림/.test(text)) return 'tor';
@@ -1665,9 +1670,10 @@
   var quickForm = $('#quickForm');
   if (quickForm) quickForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    var inp = $('#quickText'), who = $('#quickWho').value;
+    var inp = $('#quickText');
     var v = inp.value.trim();
     if (!v) { inp.focus(); return; }
+    var who = namedTarget(v) || $('#quickWho').value;
     inp.value = '';
     showTab('meet');
     deliver(v, who);

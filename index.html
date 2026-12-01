@@ -153,6 +153,7 @@
   .ch:focus-visible .body{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px #E49CB8)}
   .ch.walking .body{animation:bob .62s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+  .office.snap .ch{transition:none}
   .ch .nametag{
     position:absolute;left:50%;top:calc(100% - 6px);transform:translateX(-50%);
     background:#4A3A30;color:#FFF6E8;font-size:clamp(8px,.95vw,10.5px);font-weight:700;
@@ -356,6 +357,14 @@
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
   @media(max-width:560px){
+    .ch .body{width:clamp(24px,6.2vw,34px)}
+    .ch.me .body{width:clamp(30px,7.4vw,42px)}
+    .office.snap .ch{transition:none}
+  .ch .nametag{font-size:7.5px;padding:0 4px;border-radius:4px;top:calc(100% - 4px)}
+    .ch .bub{font-size:8px;padding:3px 6px;max-width:104px;border-radius:8px}
+    .room-label{font-size:7.5px;padding:1px 6px;gap:2px}
+    .office{border-radius:14px}
+    .office-card .hint{font-size:11.5px}
     .brand h1{font-size:19px}
     .logo{width:44px;height:44px;font-size:22px;border-radius:14px}
     .top{padding:14px 0 10px}
@@ -1192,6 +1201,8 @@
   function setMotion(on, silent) {
     db.motion = !!on; save();
     var box = $('#motionBox'), sw = $('#motionSwitch'), st = $('#motionState');
+    var mapEl = $('#officeMap');
+    if (mapEl) mapEl.classList.remove('snap');
     sw.setAttribute('aria-checked', on ? 'true' : 'false');
     st.textContent = on ? 'ON' : 'OFF';
     if (box) box.classList.toggle('off', !on);
@@ -1202,6 +1213,8 @@
       bubbleTimer = setInterval(chatter, 5200);
       if (!silent) toast('움직임 ON · 비서들이 오가기 시작했어요');
     } else {
+      var map = $('#officeMap');
+      if (map) map.classList.add('snap');
       Object.keys(chars).forEach(function (id) {
         var c = chars[id];
         c.node.classList.remove('walking');
@@ -1210,6 +1223,7 @@
         c.bub.classList.remove('on');
         c.at = 'home';
       });
+      setTimeout(function () { if (map) map.classList.remove('snap'); }, 80);
       if (!silent) toast('움직임 OFF · 모두 자리에서 조용히 일해요');
     }
   }

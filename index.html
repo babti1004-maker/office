@@ -1525,7 +1525,7 @@
   function staffStatus(id) {
     var s = staffStats(id);
     if (s.doing > 0) return { cls: 'st-work', txt: '업무 중', tone: '#3F7D5C' };
-    if (s.todo > 0) return { cls: 'st-idle', txt: '대기', tone: '#8A6516' };
+    if (s.todo > 0 || s.done > 0) return { cls: 'st-idle', txt: '대기', tone: '#8A6516' };
     return { cls: 'st-rest', txt: '휴식', tone: '#3A6C93' };
   }
   function renderStaff() {
